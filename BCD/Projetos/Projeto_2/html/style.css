@@ -1,0 +1,209 @@
+/* ============================================================
+   PINDORAMA - CULINÁRIA INDUSTRIAL
+   Paleta organizada pela regra 60-30-10:
+   60% cremes (fundo) / 30% marrom e verde / 10% terracota e mostarda
+   ============================================================ */
+
+:root {
+  /* FUNDOS (60%) */
+  --creme: #FAF5EA;
+  --bege: #F3E9D2;
+
+  /* ESTRUTURA (30%) */
+  --marrom: #3E1F0D;
+  --oliva: #5A6E3A;
+
+  /* DESTAQUES (10%) */
+  --terracota: #B8502A;
+  --terracota-escuro: #7D2114;
+  --mostarda: #D49A2A;
+  --mostarda-clara: #ECC55B;
+
+  --raio: 12px;
+}
+
+/* BASE */
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  background-color: var(--creme);
+  color: var(--marrom);
+}
+
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+
+/* FUNDOS */
+.bg-creme {
+  background-color: var(--creme);
+}
+
+.bg-bege {
+  background-color: var(--bege);
+}
+
+.bg-marrom {
+  background-color: var(--marrom);
+  color: var(--bege);
+}
+
+.bg-oliva {
+  background-color: var(--oliva);
+  color: var(--creme);
+}
+
+/* TEXTOS */
+.text-terracota {
+  color: var(--terracota);
+}
+
+.text-oliva {
+  color: var(--oliva);
+}
+
+.text-mostarda {
+  color: var(--mostarda-clara);
+}
+
+/* BOTÕES */
+.btn-terracota {
+  background-color: var(--terracota);
+  color: var(--creme);
+  border-radius: var(--raio);
+  padding: 10px 24px;
+  font-weight: 600;
+}
+
+.btn-terracota:hover {
+  background-color: var(--terracota-escuro);
+  color: var(--creme);
+}
+
+.btn-mostarda {
+  background-color: var(--mostarda-clara);
+  color: var(--marrom);
+  border-radius: var(--raio);
+  padding: 10px 24px;
+  font-weight: 600;
+}
+
+.btn-mostarda:hover {
+  background-color: var(--mostarda);
+  color: var(--marrom);
+}
+
+/* MENU */
+.navbar .nav-link {
+  color: var(--marrom);
+  font-weight: 500;
+}
+
+.navbar .nav-link:hover {
+  color: var(--terracota);
+  border-bottom: 2px solid var(--mostarda);
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--bege);
+  border: 2px solid var(--mostarda);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* HERO - IMAGEM DE FUNDO COM CAMADA MARROM POR CIMA */
+.hero {
+  /* Para colocar a foto, troque "sua-imagem.jpg" pelo arquivo:
+     background-image: linear-gradient(rgba(62, 31, 13, 0.6), rgba(62, 31, 13, 0.6)), url("sua-imagem.jpg"); */
+  background-image: linear-gradient(rgba(62, 31, 13, 0.85), rgba(62, 31, 13, 0.6));
+  background-size: cover;
+  background-position: center;
+  color: var(--creme);
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+/* ESPAÇO RESERVADO PARA IMAGENS */
+.imagem {
+  background-color: var(--bege);
+  border: 2px dashed var(--mostarda);
+  border-radius: var(--raio);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--marrom);
+  margin: 0;
+}
+
+/* CARDS */
+.card-pindorama {
+  background-color: var(--bege);
+  border: none;
+  border-top: 4px solid var(--mostarda);
+  border-radius: var(--raio);
+}
+
+.card-pindorama .card-title::before {
+  content: "• ";
+  color: var(--terracota);
+}
+
+.card-refeicao {
+  background-color: var(--creme);
+  border: none;
+  border-radius: var(--raio);
+}
+
+.categoria {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* LINHA DECORATIVA EMBAIXO DOS TÍTULOS */
+.linha {
+  width: 80px;
+  height: 4px;
+  background-color: var(--mostarda);
+  border: none;
+  opacity: 1;
+  margin: 12px auto 0;
+}
+
+/* FORMULÁRIO */
+.formulario {
+  background-color: var(--creme);
+  border-radius: var(--raio);
+}
+
+.formulario label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background-color: #FFFFFF;
+  border: 2px solid var(--bege);
+  border-radius: var(--raio);
+  color: var(--marrom);
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+  outline: none;
+  border-color: var(--mostarda);
+}

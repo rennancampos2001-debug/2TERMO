@@ -1,20 +1,3 @@
--- ============================================================
--- PROJETO 2 - CENÁRIO 7 - RESTAURANTE INDUSTRIAL - GRUPO 08
--- Matheus Oricolli da Silva / Nicolas Filipe Amancio
--- Vanessa Queiroz da Silva / Rennan Campos Vieira
--- ============================================================
-
--- NORMALIZAÇÃO DA TABELA PEDIDO_RESTAURANTE
--- 1FN: produto1/2/3 e quantidade1/2 são grupos repetitivos -> tabela ITEM_PEDIDO
--- 2FN: cliente_nome descreve o cliente e não o pedido -> tabela CLIENTE
--- 3FN: fornecedor_produto1 depende do produto -> tabela FORNECEDOR ligada ao PRODUTO
--- valor_total é calculado pelos itens (SUM), por isso não vira coluna
-
-
--- ============================================================
--- DDL - CRIAÇÃO DO BANCO E DAS TABELAS
--- ============================================================
-
 DROP DATABASE IF EXISTS pindorama;
 CREATE DATABASE pindorama;
 USE pindorama;
@@ -69,7 +52,6 @@ CREATE TABLE pedido (
     CONSTRAINT fk_pedido_cliente FOREIGN KEY (id_cliente) REFERENCES cliente (id_cliente)
 );
 
--- ENTIDADE ASSOCIATIVA (N:N ENTRE PEDIDO E PRODUTO)
 CREATE TABLE item_pedido (
     id_pedido INT NOT NULL,
     id_produto INT NOT NULL,
@@ -80,10 +62,6 @@ CREATE TABLE item_pedido (
     CONSTRAINT fk_item_produto FOREIGN KEY (id_produto) REFERENCES produto (id_produto)
 );
 
-
--- ============================================================
--- DML - INSERT
--- ============================================================
 
 INSERT INTO cliente (nome_cliente, endereco, email, telefone, cpf_cnpj) VALUES
 ('Metalúrgica Limeirense Ltda', 'Rua Boa Morte, 1200 - Limeira/SP', 'compras@metallimeirense.com', '(19) 3451-2001', '12.345.678/0001-90'),
@@ -145,7 +123,7 @@ INSERT INTO pedido (data_pedido, data_entrega, status_pedido, forma_pagamento, i
 ('2026-11-24 10:05:00', '2026-11-27 12:00:00', 'EM PREPARO', 'PIX', 7),
 ('2026-11-26 09:00:00', '2026-11-28 12:00:00', 'PENDENTE', 'CARTAO', 9);
 
--- TODO PEDIDO PRECISA DE PELO MENOS 1 ITEM, POR ISSO AQUI SÃO MAIS DE 10 LINHAS
+
 INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario_pedido) VALUES
 (1, 1, 40, 24.90), (1, 8, 40, 5.50),
 (2, 2, 60, 27.90), (2, 7, 30, 9.90),
@@ -158,22 +136,20 @@ INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario_pedid
 (9, 1, 1, 24.90),
 (10, 3, 1, 22.90);
 
+-- Atualiza o pedido em status_pedido com o id 8 para entregue
 
--- ============================================================
--- DML - UPDATE E DELETE (SEMPRE COM WHERE)
--- ============================================================
-
--- EX 1: UPDATE SIMPLES - PEDIDO 8 FOI ENTREGUE
 UPDATE pedido
 SET status_pedido = 'ENTREGUE'
 WHERE id_pedido = 8;
 
--- EX 2: UPDATE COM CÁLCULO - REAJUSTE DE 5% NAS BEBIDAS
+-- Atualiza o produto em preco_unitario = preco_unitaria multiplicado por 1.05 nas categorias de Bebida
+
 UPDATE produto
 SET preco_unitario = preco_unitario * 1.05
 WHERE categoria_produto = 'Bebida';
 
--- EX 3: UPDATE COM CASE - REAJUSTE DIFERENTE POR CATEGORIA
+-- Atualiza o produto, onde se o produto for uma refeição o seu valor será vezes 1.03, e se for sobremesa sera vezes 1.10
+
 UPDATE produto
 SET preco_unitario = CASE
     WHEN categoria_produto = 'Refeição' THEN preco_unitario * 1.03
@@ -181,58 +157,71 @@ SET preco_unitario = CASE
 END
 WHERE categoria_produto IN ('Refeição', 'Sobremesa');
 
--- EX 4: DELETE - APAGAR O PEDIDO CANCELADO (OS ITENS SAEM JUNTO PELO ON DELETE CASCADE)
+-- Deleta o pedido com o id 6
+
 DELETE FROM pedido
 WHERE id_pedido = 6;
 
+-- Mostra todos os atributos dentro da tabela
 
--- ============================================================
--- DQL - CONSULTAS
--- ============================================================
-
--- EX 1: SELECT - TODAS AS COLUNAS
 SELECT * FROM cliente;
 
--- EX 2: COLUNAS ESCOLHIDAS COM AS (APELIDO)
+-- Mostra os atributos com apelidos, vindo da tabela cliente
+
 SELECT nome_cliente AS cliente, telefone AS contato FROM cliente;
 
--- EX 3: DISTINCT - CATEGORIAS SEM REPETIR
+-- Mostra todos os atributos da categoria_produto sem repetir eles
+
 SELECT DISTINCT categoria_produto FROM produto;
 
--- EX 4: WHERE - PRODUTOS ACIMA DE R$ 20,00
+-- Mostra o nome e o preço dos produtos que custam mais de 20 reais (WHERE filtra as linhas)
+
 SELECT nome_produto, preco_unitario FROM produto WHERE preco_unitario > 20.00;
 
--- EX 5: AND / OR
+-- Mostra os pedidos que foram entregues E pagos no PIX (AND: as duas condições precisam ser verdadeiras)
+
 SELECT id_pedido, status_pedido, forma_pagamento FROM pedido WHERE status_pedido = 'ENTREGUE' AND forma_pagamento = 'PIX';
+
+-- Mostra os produtos que são Bebida OU Sobremesa (OR: basta uma condição ser verdadeira)
+
 SELECT nome_produto, categoria_produto FROM produto WHERE categoria_produto = 'Bebida' OR categoria_produto = 'Sobremesa';
 
--- EX 6: BETWEEN - PEDIDOS DA PRIMEIRA QUINZENA DE NOVEMBRO
+-- Mostra os pedidos feitos entre o dia 01/11 e o dia 15/11 (BETWEEN pega o intervalo entre dois valores)
+
 SELECT id_pedido, data_pedido FROM pedido WHERE data_pedido BETWEEN '2026-11-01' AND '2026-11-15 23:59:59';
 
--- EX 7: IN - PEDIDOS QUE AINDA NÃO FORAM ENTREGUES
+-- Mostra os pedidos que ainda não foram entregues, com status PENDENTE ou EM PREPARO (IN substitui vários OR)
+
 SELECT id_pedido, status_pedido FROM pedido WHERE status_pedido IN ('PENDENTE', 'EM PREPARO');
 
--- EX 8: LIKE - CLIENTES QUE SÃO EMPRESAS (TERMINAM COM LTDA)
+-- Mostra os clientes que são empresas, ou seja, que o nome termina com Ltda (o % no LIKE significa qualquer texto antes)
+
 SELECT nome_cliente FROM cliente WHERE nome_cliente LIKE '%Ltda';
 
--- EX 9: ORDER BY + LIMIT - OS 3 PRODUTOS MAIS CAROS
+-- Mostra os 3 produtos mais caros (ORDER BY DESC ordena do maior para o menor e LIMIT 3 mostra só 3 linhas)
+
 SELECT nome_produto, preco_unitario FROM produto ORDER BY preco_unitario DESC LIMIT 3;
 
--- EX 10: FUNÇÕES DE AGRUPAMENTO
+-- Mostra a quantidade de produtos, o menor preço, o maior preço e a média dos preços arredondada com 2 casas
+
 SELECT COUNT(*) AS total_produtos, MIN(preco_unitario) AS menor_preco, MAX(preco_unitario) AS maior_preco, ROUND(AVG(preco_unitario), 2) AS preco_medio FROM produto;
 
--- EX 11: GROUP BY - QUANTIDADE DE PEDIDOS POR STATUS
+-- Mostra quantos pedidos existem em cada status (GROUP BY junta as linhas que têm o mesmo status)
+
 SELECT status_pedido, COUNT(*) AS quantidade FROM pedido GROUP BY status_pedido;
 
--- EX 12: HAVING - CLIENTES COM 2 OU MAIS PEDIDOS
+-- Mostra os clientes que fizeram 2 pedidos ou mais (HAVING filtra depois do GROUP BY)
+
 SELECT id_cliente, COUNT(*) AS quantidade FROM pedido GROUP BY id_cliente HAVING COUNT(*) >= 2;
 
--- EX 13: INNER JOIN - PEDIDOS COM O NOME DO CLIENTE
+-- Mostra os pedidos junto com o nome do cliente (INNER JOIN liga a tabela pedido com a tabela cliente pelo id_cliente)
+
 SELECT P.id_pedido, P.data_pedido, C.nome_cliente AS cliente, P.status_pedido
 FROM pedido AS P
 INNER JOIN cliente AS C ON C.id_cliente = P.id_cliente;
 
--- EX 14: JOIN COM 3 TABELAS - ITENS DO PEDIDO COM SUBTOTAL
+-- Mostra os itens de cada pedido com o nome do produto e o subtotal (quantidade vezes o preço), juntando 3 tabelas
+
 SELECT P.id_pedido, PR.nome_produto AS produto, IP.quantidade, IP.preco_unitario_pedido,
     IP.quantidade * IP.preco_unitario_pedido AS subtotal
 FROM pedido AS P
@@ -240,7 +229,8 @@ INNER JOIN item_pedido AS IP ON IP.id_pedido = P.id_pedido
 INNER JOIN produto AS PR ON PR.id_produto = IP.id_produto
 ORDER BY P.id_pedido;
 
--- EX 15: VALOR TOTAL DE CADA PEDIDO (NO LUGAR DA COLUNA VALOR_TOTAL)
+-- Mostra o valor total de cada pedido somando os itens (SUM), por isso não precisamos da coluna valor_total na tabela pedido
+
 SELECT P.id_pedido, C.nome_cliente AS cliente,
     ROUND(SUM(IP.quantidade * IP.preco_unitario_pedido), 2) AS valor_total
 FROM pedido AS P
@@ -249,89 +239,114 @@ INNER JOIN item_pedido AS IP ON IP.id_pedido = P.id_pedido
 GROUP BY P.id_pedido, C.nome_cliente
 ORDER BY valor_total DESC;
 
--- EX 16: LEFT JOIN + IS NULL - CLIENTES QUE NUNCA FIZERAM PEDIDO
+-- Mostra os clientes que nunca fizeram pedido (LEFT JOIN traz todos os clientes e IS NULL pega quem não tem pedido)
+
 SELECT C.nome_cliente
 FROM cliente AS C
 LEFT JOIN pedido AS P ON P.id_cliente = C.id_cliente
 WHERE P.id_pedido IS NULL;
 
--- EX 17: PRODUTOS COM ESTOQUE ABAIXO DO MÍNIMO
+-- Mostra os produtos com estoque abaixo da quantidade mínima (COALESCE troca o NULL por 0 quando o produto não tem lote)
+
 SELECT PR.nome_produto AS produto, COALESCE(SUM(E.quantidade_atual), 0) AS estoque_total, PR.quantidade_minima
 FROM produto AS PR
 LEFT JOIN estoque AS E ON E.id_produto = PR.id_produto
 GROUP BY PR.id_produto, PR.nome_produto, PR.quantidade_minima
 HAVING estoque_total < PR.quantidade_minima;
 
+-- Começa uma transação: daqui até o COMMIT, ou tudo é gravado junto ou nada é gravado
 
--- ============================================================
--- TCL - TRANSAÇÕES
--- ============================================================
-
--- EX 1: COMMIT - NOVO PEDIDO COMPLETO (SÓ GRAVA SE TUDO DER CERTO)
 START TRANSACTION;
+
+-- Cria um novo pedido para o cliente 10
 
 INSERT INTO pedido (data_pedido, data_entrega, status_pedido, forma_pagamento, id_cliente) VALUES
 ('2026-11-26 10:30:00', '2026-11-27 12:00:00', 'PENDENTE', 'BOLETO', 10);
 
+-- Guarda na variável @novo_pedido o id do pedido que acabou de ser criado
+
 SET @novo_pedido = LAST_INSERT_ID();
+
+-- Coloca os itens dentro do novo pedido usando a variável @novo_pedido
 
 INSERT INTO item_pedido (id_pedido, id_produto, quantidade, preco_unitario_pedido) VALUES
 (@novo_pedido, 1, 20, 25.65),
 (@novo_pedido, 8, 20, 5.78);
 
+-- Dá baixa de 20 unidades no estoque do prato executivo de frango
+
 UPDATE estoque
 SET quantidade_atual = quantidade_atual - 20
 WHERE lote_estoque = 'L-PEF-01';
 
+-- Confirma e grava tudo o que foi feito na transação
+
 COMMIT;
 
--- EX 2: ROLLBACK - ALTERAÇÃO ERRADA DESFEITA
+-- Começa outra transação para testar o ROLLBACK
+
 START TRANSACTION;
+
+-- Dobra o preço do produto 3 por engano
 
 UPDATE produto
 SET preco_unitario = preco_unitario * 2
 WHERE id_produto = 3;
 
+-- Desfaz a alteração errada, o preço volta a ser o que era antes
+
 ROLLBACK;
+
+-- Mostra o preço do produto 3 para comprovar que ele não foi dobrado
 
 SELECT nome_produto, preco_unitario FROM produto WHERE id_produto = 3;
 
--- EX 3: SAVEPOINT - MANTÉM O QUE ESTAVA CERTO E DESFAZ O ERRADO
+-- Começa uma transação para testar o SAVEPOINT
+
 START TRANSACTION;
+
+-- Acerto certo: soma 10 kg no lote de feijão
 
 UPDATE estoque SET quantidade_atual = quantidade_atual + 10 WHERE lote_estoque = 'L-FEJ-01';
 
+-- Cria um ponto de retorno chamado acerto_feijao depois do acerto certo
+
 SAVEPOINT acerto_feijao;
+
+-- Acerto errado: zera o lote de refrigerante sem querer
 
 UPDATE estoque SET quantidade_atual = 0 WHERE lote_estoque = 'L-REF-01';
 
+-- Volta só até o ponto acerto_feijao, desfazendo o refrigerante e mantendo o feijão
+
 ROLLBACK TO SAVEPOINT acerto_feijao;
+
+-- Confirma a transação, ficando gravado só o acerto do feijão
 
 COMMIT;
 
+-- Mostra os dois lotes para comprovar: feijão com +10 e refrigerante com o valor de antes
+
 SELECT lote_estoque, quantidade_atual FROM estoque WHERE lote_estoque IN ('L-FEJ-01', 'L-REF-01');
 
+-- Mostra como o banco faz a busca ANTES de criar o índice (EXPLAIN)
 
--- ============================================================
--- INDEX E EXPLAIN
--- ============================================================
-
--- ANTES DO ÍNDICE
 EXPLAIN SELECT * FROM pedido WHERE id_cliente = 1 AND data_pedido >= '2026-11-01';
+
+-- Cria um índice nas colunas id_cliente e data_pedido para deixar essa busca mais rápida
 
 CREATE INDEX idx_pedido_cliente_data ON pedido (id_cliente, data_pedido);
 
--- DEPOIS DO ÍNDICE (COMPARE AS COLUNAS KEY E ROWS)
+-- Mostra como o banco faz a busca DEPOIS do índice, compare as colunas key e rows com o EXPLAIN de antes
+
 EXPLAIN SELECT * FROM pedido WHERE id_cliente = 1 AND data_pedido >= '2026-11-01';
+
+-- Mostra todos os índices que existem na tabela pedido
 
 SHOW INDEX FROM pedido;
 
+-- Cria uma VIEW, que guarda a consulta do valor total de cada pedido com um nome, para usar como se fosse uma tabela
 
--- ============================================================
--- VIEW
--- ============================================================
-
--- GUARDA A CONSULTA DO VALOR TOTAL COM UM NOME, PARA USAR COMO SE FOSSE UMA TABELA
 CREATE VIEW vw_total_pedidos AS
 SELECT P.id_pedido, C.nome_cliente AS cliente, P.status_pedido,
     ROUND(SUM(IP.quantidade * IP.preco_unitario_pedido), 2) AS valor_total
@@ -339,5 +354,7 @@ FROM pedido AS P
 INNER JOIN cliente AS C ON C.id_cliente = P.id_cliente
 INNER JOIN item_pedido AS IP ON IP.id_pedido = P.id_pedido
 GROUP BY P.id_pedido, C.nome_cliente, P.status_pedido;
+
+-- Mostra o resultado da VIEW, do pedido de maior valor para o de menor
 
 SELECT * FROM vw_total_pedidos ORDER BY valor_total DESC;

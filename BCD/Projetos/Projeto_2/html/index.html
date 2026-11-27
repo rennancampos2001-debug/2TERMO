@@ -3,119 +3,110 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Link para acesso Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-    <!-- Fonte Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Nosso CSS (cores da Pindorama) vem depois do Bootstrap -->
-    <link rel="stylesheet" href="style.css">
     <title>Pindorama - Culinária Industrial</title>
 </head>
-<body>
+<body class="bg-light">
 
-    <!-- ===================== MENU ===================== -->
-    <nav class="navbar navbar-expand-lg bg-creme py-3">
+    <nav class="navbar navbar-expand-lg bg-light py-3 border-bottom border-warning border-2">
         <section class="container">
             <a href="#inicio" class="navbar-brand d-flex align-items-center gap-3">
-                <span class="logo">LOGO</span>
+                <span class="rounded-circle bg-warning-subtle border border-2 border-warning p-3 fw-bold small">LOGO</span>
                 <span>
                     <strong class="fs-3 d-block lh-1">PINDORAMA</strong>
-                    <small class="text-oliva">culinária industrial</small>
+                    <small class="text-success">culinária industrial</small>
                 </span>
             </a>
             <section class="navbar-nav flex-row flex-wrap gap-3">
-                <a class="nav-link" href="#inicio">Início</a>
-                <a class="nav-link" href="#servicos">Serviços Prestados</a>
-                <a class="nav-link" href="#trabalhe">Trabalhe Conosco</a>
-                <a class="nav-link" href="#fornecedores">Fornecedores</a>
-                <a class="nav-link" href="#contato">Contato</a>
+                <a class="nav-link link-danger" href="#inicio">Início</a>
+                <a class="nav-link link-danger" href="#servicos">Serviços Prestados</a>
+                <a class="nav-link link-danger" href="#trabalhe">Trabalhe Conosco</a>
+                <a class="nav-link link-danger" href="#fornecedores">Fornecedores</a>
+                <a class="nav-link link-danger" href="#contato">Contato</a>
             </section>
         </section>
     </nav>
 
     <main>
 
-        <!-- ===================== HERO (IMAGEM DE FUNDO) ===================== -->
-        <section id="inicio" class="hero">
-            <article class="container py-5">
-                <h1 class="display-5">
+        <section id="inicio" class="bg-dark text-white py-5">
+            <article class="container py-5 my-5">
+                <h1 class="display-5 fw-bold">
                     Do coração do Brasil para o refeitório da sua empresa:
-                    <span class="text-mostarda">Comida típica</span> que une histórias e sabores.
+                    <span class="text-warning">Comida típica</span> que une histórias e sabores.
                 </h1>
             </article>
         </section>
 
-        <!-- ===================== QUEM SOMOS ===================== -->
-        <section class="bg-marrom py-5">
+        <section class="bg-warning-subtle py-5">
             <section class="container">
                 <section class="row g-4 align-items-center">
                     <article class="col-12 col-lg-7">
-                        <h2 class="display-6 mb-4">Quem nós somos? E quais as nossas propostas?</h2>
-                        <p>A <strong class="text-mostarda">Pindorama</strong> nasceu para transformar a pausa do expediente industrial em um momento real de encontro e acolhimento. Unimos o rigor que a indústria exige ao calor da culinária típica brasileira, construindo uma cadeia de confiança de ponta a ponta: valorizamos quem produz e fornece cada ingrediente com parcerias justas e transparentes, e levamos às empresas e aos seus colaboradores refeições equilibradas, feitas com tempero de casa.</p>
+                        <h2 class="display-6 fw-bold mb-4">Quem nós somos? E quais as nossas propostas?</h2>
+                        <p>A <strong class="text-danger">Pindorama</strong> nasceu para transformar a pausa do expediente industrial em um momento real de encontro e acolhimento. Unimos o rigor que a indústria exige ao calor da culinária típica brasileira, construindo uma cadeia de confiança de ponta a ponta: valorizamos quem produz e fornece cada ingrediente com parcerias justas e transparentes, e levamos às empresas e aos seus colaboradores refeições equilibradas, feitas com tempero de casa.</p>
                         <p>Acreditamos que, quando a comida tem verdade, ela nutre o corpo, aproxima pessoas no refeitório e faz toda a operação prosperar.</p>
-                        <a href="#contato" class="btn btn-terracota mt-2">Solicitar proposta</a>
+                        <a href="#contato" class="btn btn-danger btn-lg mt-2">Solicitar proposta</a>
                     </article>
                     <aside class="col-12 col-lg-5">
-                        <figure class="imagem">Imagem aqui</figure>
+                        <figure class="ratio ratio-4x3 bg-light border border-2 border-warning rounded-4 m-0">
+                            <span class="d-flex align-items-center justify-content-center">Imagem aqui</span>
+                        </figure>
                     </aside>
                 </section>
             </section>
         </section>
 
-        <!-- ===================== DIFERENCIAL ===================== -->
         <section class="container py-5">
-            <p class="text-terracota fw-semibold">• Por que nos escolher?</p>
-            <h2 class="text-center display-6">O diferencial do sabor Pindorama</h2>
-            <hr class="linha">
-            <p class="text-center mx-auto mt-4 mb-5" style="max-width: 720px;">Para nós, servir uma refeição é levar o acolhimento da cozinha brasileira para dentro da sua operação. Unimos o rigor técnico da indústria ao verdadeiro tempero de casa para cuidar de quem faz tudo acontecer todos os dias:</p>
+            <p class="text-danger fw-semibold">• Por que nos escolher?</p>
+            <h2 class="text-center display-6 fw-bold">O diferencial do sabor Pindorama</h2>
+            <hr class="w-25 mx-auto border border-warning border-2 opacity-100">
+            <p class="col-lg-8 mx-auto text-center mt-4 mb-5">Para nós, servir uma refeição é levar o acolhimento da cozinha brasileira para dentro da sua operação. Unimos o rigor técnico da indústria ao verdadeiro tempero de casa para cuidar de quem faz tudo acontecer todos os dias:</p>
 
             <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Raízes brasileiras e comida de verdade</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Raízes brasileiras e comida de verdade</h3>
                             <p class="card-text">Nossa cozinha tem gosto de casa, ingredientes frescos e preparo artesanal. Valorizamos a riqueza da culinária típica do Brasil para transformar cada refeição em um momento afetivo que recarrega as energias da equipe.</p>
                         </section>
                     </section>
                 </article>
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Presença próxima e escuta ativa</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Presença próxima e escuta ativa</h3>
                             <p class="card-text">Caminhamos lado a lado com a sua empresa no dia a dia. Ouvimos de perto as necessidades da operação e o gosto de quem senta à mesa para entregar soluções personalizadas, ágeis e sem burocracia.</p>
                         </section>
                     </section>
                 </article>
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Equipes que fazem a diferença</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Equipes que fazem a diferença</h3>
                             <p class="card-text">Nossos profissionais são o coração da Pindorama. Investimos em capacitação contínua, segurança alimentar e boas práticas para unir técnica culinária, eficiência operacional e um atendimento sempre acolhedor no refeitório.</p>
                         </section>
                     </section>
                 </article>
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Saúde, sabor e energia para o turno</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Saúde, sabor e energia para o turno</h3>
                             <p class="card-text">Acreditamos que nutrição e prazer caminham juntos. Planejamos cardápios equilibrados e variados, pensados para dar disposição, saúde e bem-estar a quem movimenta a indústria do início ao fim do expediente.</p>
                         </section>
                     </section>
                 </article>
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Momentos que aproximam as pessoas</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Momentos que aproximam as pessoas</h3>
                             <p class="card-text">A hora da refeição é a melhor pausa do dia. Do café reforçado na chegada aos almoços especiais e datas comemorativas, criamos experiências ao redor da mesa que fortalecem o clima e a cultura da sua empresa.</p>
                         </section>
                     </section>
                 </article>
                 <article class="col">
-                    <section class="card card-pindorama h-100">
+                    <section class="card h-100 bg-warning-subtle border-0 border-top border-4 border-warning">
                         <section class="card-body">
-                            <h3 class="card-title h5">Parcerias justas e respeito à nossa terra</h3>
+                            <h3 class="card-title h5"><span class="text-danger">•</span> Parcerias justas e respeito à nossa terra</h3>
                             <p class="card-text">Construímos relações transparentes e duradouras tanto com nossos clientes quanto com nossos fornecedores. Cuidamos de toda a cadeia da origem do ingrediente ao combate ao desperdício, honrando o compromisso sustentável que o nome Pindorama carrega.</p>
                         </section>
                     </section>
@@ -123,60 +114,71 @@
             </section>
         </section>
 
-        <!-- ===================== SERVIÇOS PRESTADOS ===================== -->
-        <section id="servicos" class="bg-bege py-5">
+        <section id="servicos" class="bg-warning-subtle py-5">
             <section class="container">
-                <h2 class="text-center display-6">Serviços prestados</h2>
-                <hr class="linha mb-5">
+                <h2 class="text-center display-6 fw-bold">Serviços prestados</h2>
+                <hr class="w-25 mx-auto border border-warning border-2 opacity-100 mb-5">
 
                 <h3 class="text-center mb-4">Como produzimos</h3>
                 <section class="row g-4 mb-5">
                     <article class="col-12 col-md-6">
-                        <figure class="imagem">Imagem da produção 1</figure>
+                        <figure class="ratio ratio-4x3 bg-light border border-2 border-warning rounded-4 m-0">
+                            <span class="d-flex align-items-center justify-content-center">Imagem da produção 1</span>
+                        </figure>
                     </article>
                     <article class="col-12 col-md-6">
-                        <figure class="imagem">Imagem da produção 2</figure>
+                        <figure class="ratio ratio-4x3 bg-light border border-2 border-warning rounded-4 m-0">
+                            <span class="d-flex align-items-center justify-content-center">Imagem da produção 2</span>
+                        </figure>
                     </article>
                 </section>
 
                 <h3 class="text-center mb-4">O que servimos</h3>
                 <section class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
                     <article class="col">
-                        <section class="card card-refeicao h-100">
-                            <figure class="imagem">Imagem café</figure>
+                        <section class="card h-100 bg-light border-0">
+                            <figure class="ratio ratio-4x3 bg-white border border-2 border-warning rounded-top m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem café</span>
+                            </figure>
                             <section class="card-body">
-                                <h4 class="card-title h5 text-terracota">CAFÉ DA MANHÃ</h4>
-                                <p class="fw-semibold text-oliva">Energia de verdade para começar bem o turno.</p>
+                                <h4 class="card-title h5 text-danger fw-bold">CAFÉ DA MANHÃ</h4>
+                                <p class="fw-semibold text-success">Energia de verdade para começar bem o turno.</p>
                                 <p class="card-text">Pães fresquinhos, frutas da estação, café passado na hora e receitas regionais como cuscuz e bolo de milho para acolher a equipe logo cedo.</p>
                             </section>
                         </section>
                     </article>
                     <article class="col">
-                        <section class="card card-refeicao h-100">
-                            <figure class="imagem">Imagem almoço</figure>
+                        <section class="card h-100 bg-light border-0">
+                            <figure class="ratio ratio-4x3 bg-white border border-2 border-warning rounded-top m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem almoço</span>
+                            </figure>
                             <section class="card-body">
-                                <h4 class="card-title h5 text-terracota">ALMOÇO</h4>
-                                <p class="fw-semibold text-oliva">A pausa principal do dia com tempero caseiro.</p>
+                                <h4 class="card-title h5 text-danger fw-bold">ALMOÇO</h4>
+                                <p class="fw-semibold text-success">A pausa principal do dia com tempero caseiro.</p>
                                 <p class="card-text">Cardápio completo e equilibrado todos os dias, com opções de proteínas, acompanhamentos clássicos do Brasil e saladas variadas para recarregar as forças.</p>
                             </section>
                         </section>
                     </article>
                     <article class="col">
-                        <section class="card card-refeicao h-100">
-                            <figure class="imagem">Imagem café da tarde</figure>
+                        <section class="card h-100 bg-light border-0">
+                            <figure class="ratio ratio-4x3 bg-white border border-2 border-warning rounded-top m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem café da tarde</span>
+                            </figure>
                             <section class="card-body">
-                                <h4 class="card-title h5 text-terracota">LANCHE DA TARDE</h4>
-                                <p class="fw-semibold text-oliva">Um respiro saboroso no meio do expediente.</p>
+                                <h4 class="card-title h5 text-danger fw-bold">LANCHE DA TARDE</h4>
+                                <p class="fw-semibold text-success">Um respiro saboroso no meio do expediente.</p>
                                 <p class="card-text">Opções práticas, nutritivas e saborosas do pão de queijo quentinho aos sanduíches reforçados e sucos naturais para manter o ritmo da equipe.</p>
                             </section>
                         </section>
                     </article>
                     <article class="col">
-                        <section class="card card-refeicao h-100">
-                            <figure class="imagem">Imagem janta</figure>
+                        <section class="card h-100 bg-light border-0">
+                            <figure class="ratio ratio-4x3 bg-white border border-2 border-warning rounded-top m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem janta</span>
+                            </figure>
                             <section class="card-body">
-                                <h4 class="card-title h5 text-terracota">JANTAR</h4>
-                                <p class="fw-semibold text-oliva">Acolhimento e nutrição para quem move a indústria à noite.</p>
+                                <h4 class="card-title h5 text-danger fw-bold">JANTAR</h4>
+                                <p class="fw-semibold text-success">Acolhimento e nutrição para quem move a indústria à noite.</p>
                                 <p class="card-text">Refeições completas, caldos encorpados e opções leves pensadas especialmente para os turnos da noite e madrugada, com o mesmo frescor e cuidado.</p>
                             </section>
                         </section>
@@ -185,110 +187,115 @@
             </section>
         </section>
 
-        <!-- ===================== FORNECEDORES ===================== -->
         <section id="fornecedores" class="container py-5">
-            <h2 class="display-6 mb-5">Parceiros que colocam o melhor do Brasil na sua mesa</h2>
+            <h2 class="display-6 fw-bold mb-5">Parceiros que colocam o melhor do Brasil na sua mesa</h2>
 
             <section class="row g-4 align-items-center">
                 <article class="col-12 col-lg-7">
                     <section class="row row-cols-1 row-cols-md-2 g-4">
                         <article class="col">
-                            <figure class="imagem">Imagem fornecedor 1</figure>
-                            <h3 class="h5 mt-3 mb-0">TERRA BOA</h3>
-                            <p class="categoria text-oliva">Coop. agrícola</p>
+                            <figure class="ratio ratio-4x3 bg-warning-subtle border border-2 border-warning rounded-4 m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem fornecedor 1</span>
+                            </figure>
+                            <h3 class="h5 fw-bold mt-3 mb-0">TERRA BOA</h3>
+                            <p class="small text-uppercase fw-semibold text-success">Coop. agrícola</p>
                             <p>Legumes, folhas e frutas da estação colhidos diariamente por produtores regionais, garantindo frescor real na mesa.</p>
                         </article>
                         <article class="col">
-                            <figure class="imagem">Imagem fornecedor 2</figure>
-                            <h3 class="h5 mt-3 mb-0">CERRADO</h3>
-                            <p class="categoria text-oliva">Grãos e farinhas</p>
+                            <figure class="ratio ratio-4x3 bg-warning-subtle border border-2 border-warning rounded-4 m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem fornecedor 2</span>
+                            </figure>
+                            <h3 class="h5 fw-bold mt-3 mb-0">CERRADO</h3>
+                            <p class="small text-uppercase fw-semibold text-success">Grãos e farinhas</p>
                             <p>Arroz, feijões e farinhas selecionadas que asseguram a base nutritiva e o padrão caseiro do dia a dia.</p>
                         </article>
                         <article class="col">
-                            <figure class="imagem">Imagem fornecedor 3</figure>
-                            <h3 class="h5 mt-3 mb-0">VALE VERDE</h3>
-                            <p class="categoria text-oliva">Proteínas S.I.F</p>
+                            <figure class="ratio ratio-4x3 bg-warning-subtle border border-2 border-warning rounded-4 m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem fornecedor 3</span>
+                            </figure>
+                            <h3 class="h5 fw-bold mt-3 mb-0">VALE VERDE</h3>
+                            <p class="small text-uppercase fw-semibold text-success">Proteínas S.I.F</p>
                             <p>Cortes bovinos, suínos e aves com certificação sanitária e cadeia fria controlada em todos os turnos.</p>
                         </article>
                         <article class="col">
-                            <figure class="imagem">Imagem fornecedor 4</figure>
-                            <h3 class="h5 mt-3 mb-0">CANASTRA</h3>
-                            <p class="categoria text-oliva">Laticínios mineiros</p>
+                            <figure class="ratio ratio-4x3 bg-warning-subtle border border-2 border-warning rounded-4 m-0">
+                                <span class="d-flex align-items-center justify-content-center">Imagem fornecedor 4</span>
+                            </figure>
+                            <h3 class="h5 fw-bold mt-3 mb-0">CANASTRA</h3>
+                            <p class="small text-uppercase fw-semibold text-success">Laticínios mineiros</p>
                             <p>Queijos, leite e manteiga de produtores mineiros, com tradição artesanal e qualidade garantida em cada entrega.</p>
                         </article>
                     </section>
                 </article>
 
                 <aside class="col-12 col-lg-5">
-                    <section class="card bg-oliva border-0 p-4" style="border-radius: 12px;">
-                        <h3 class="h4">Faça parte da nossa rede de fornecedores</h3>
+                    <section class="card text-bg-success border-0 rounded-4 p-4">
+                        <h3 class="h4 fw-bold">Faça parte da nossa rede de fornecedores</h3>
                         <p>Estamos sempre de portas abertas para produtores rurais, cooperativas e distribuidores que compartilham do nosso respeito pelo ingrediente, pontualidade e transparência. Cadastre sua empresa e venha construir uma parceria duradoura com a gente.</p>
-                        <a href="#contato" class="btn btn-mostarda align-self-start">Cadastre sua empresa como fornecedor →</a>
+                        <a href="#contato" class="btn btn-warning fw-semibold align-self-start">Cadastre sua empresa como fornecedor →</a>
                     </section>
                 </aside>
             </section>
         </section>
 
-        <!-- ===================== TRABALHE CONOSCO ===================== -->
-        <section id="trabalhe" class="bg-bege py-5">
+        <section id="trabalhe" class="bg-warning-subtle py-5">
             <section class="container">
-                <h2 class="text-center display-6">Venha colocar o seu tempero na nossa história.</h2>
-                <hr class="linha">
-                <p class="text-center mx-auto mt-4" style="max-width: 820px;">Na <strong>Pindorama</strong>, acreditamos que boa comida nasce de gente que tem orgulho do que faz. Por trás de cada refeição servida nas indústrias, existe uma equipe apaixonada pela cozinha brasileira, pelo cuidado com o próximo e pelo trabalho bem-feito. Se você busca um ambiente de respeito, aprendizado constante e valorização humana, o seu lugar é na nossa mesa.</p>
+                <h2 class="text-center display-6 fw-bold">Venha colocar o seu tempero na nossa história.</h2>
+                <hr class="w-25 mx-auto border border-warning border-2 opacity-100">
+                <p class="col-lg-9 mx-auto text-center mt-4">Na <strong>Pindorama</strong>, acreditamos que boa comida nasce de gente que tem orgulho do que faz. Por trás de cada refeição servida nas indústrias, existe uma equipe apaixonada pela cozinha brasileira, pelo cuidado com o próximo e pelo trabalho bem-feito. Se você busca um ambiente de respeito, aprendizado constante e valorização humana, o seu lugar é na nossa mesa.</p>
 
                 <article class="text-center my-5">
-                    <p class="categoria text-oliva mb-1">Nossa cultura</p>
-                    <p class="fs-5 fst-italic fw-semibold text-terracota">"Gente cuidando de gente, com o calor da cozinha brasileira."</p>
+                    <p class="small text-uppercase fw-semibold text-success mb-1">Nossa cultura</p>
+                    <p class="fs-5 fst-italic fw-semibold text-danger">"Gente cuidando de gente, com o calor da cozinha brasileira."</p>
                 </article>
 
-                <h3 class="text-center mb-4">Quais os benefícios de trabalhar com a gente?</h3>
+                <h3 class="text-center fw-bold mb-4">Quais os benefícios de trabalhar com a gente?</h3>
                 <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Alimentação</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Alimentação</h4>
                         <p>Refeições completas e fresquinhas servidas diretamente no seu local de trabalho, conforme o seu turno.</p>
                     </article>
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Convênio médico</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Convênio médico</h4>
                         <p>Assistência médica de qualidade para cuidar da sua saúde e do seu bem-estar com tranquilidade.</p>
                     </article>
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Vale alimentação</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Vale alimentação</h4>
                         <p>Crédito mensal para complementar as compras do mercado e abastecer a despensa de casa.</p>
                     </article>
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Vale transporte</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Vale transporte</h4>
                         <p>Apoio garantido no deslocamento diário para ir e voltar do trabalho com segurança.</p>
                     </article>
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Plano de carreira</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Plano de carreira</h4>
                         <p>Oportunidades reais de aprendizado e crescimento profissional para evoluir dentro da Pindorama.</p>
                     </article>
                     <article class="col">
-                        <h4 class="h5"><span class="text-terracota">•</span> Seguro de vida</h4>
+                        <h4 class="h5"><span class="text-danger">•</span> Seguro de vida</h4>
                         <p>Proteção financeira e amparo para você e sua família em qualquer situação.</p>
                     </article>
                 </section>
 
-                <!-- FORMULÁRIO -->
-                <section id="contato" class="formulario p-4 p-md-5 mt-5 mx-auto" style="max-width: 860px;">
-                    <h3 class="mb-4">ENVIE SEU CURRÍCULO</h3>
+                <section id="contato" class="col-lg-9 mx-auto bg-light rounded-4 shadow-sm p-4 p-md-5 mt-5">
+                    <h3 class="fw-bold mb-4">ENVIE SEU CURRÍCULO</h3>
                     <form>
                         <section class="row g-3">
                             <article class="col-12">
-                                <label for="nome">Nome completo*</label>
-                                <input type="text" id="nome" required>
+                                <label for="nome" class="form-label small fw-semibold text-uppercase">Nome completo*</label>
+                                <input type="text" id="nome" class="form-control" required>
                             </article>
                             <article class="col-12 col-md-6">
-                                <label for="telefone">WhatsApp / Telefone*</label>
-                                <input type="tel" id="telefone" required>
+                                <label for="telefone" class="form-label small fw-semibold text-uppercase">WhatsApp / Telefone*</label>
+                                <input type="tel" id="telefone" class="form-control" required>
                             </article>
                             <article class="col-12 col-md-6">
-                                <label for="cidade">Cidade / Região*</label>
-                                <input type="text" id="cidade" required>
+                                <label for="cidade" class="form-label small fw-semibold text-uppercase">Cidade / Região*</label>
+                                <input type="text" id="cidade" class="form-control" required>
                             </article>
                             <article class="col-12 col-md-6">
-                                <label for="area">Área de interesse*</label>
-                                <select id="area" required>
+                                <label for="area" class="form-label small fw-semibold text-uppercase">Área de interesse*</label>
+                                <select id="area" class="form-select" required>
                                     <option value="">Selecione</option>
                                     <option>Cozinha</option>
                                     <option>Atendimento no refeitório</option>
@@ -298,8 +305,8 @@
                                 </select>
                             </article>
                             <article class="col-12 col-md-6">
-                                <label for="turno">Turno de preferência*</label>
-                                <select id="turno" required>
+                                <label for="turno" class="form-label small fw-semibold text-uppercase">Turno de preferência*</label>
+                                <select id="turno" class="form-select" required>
                                     <option value="">Selecione</option>
                                     <option>Manhã</option>
                                     <option>Tarde</option>
@@ -308,15 +315,15 @@
                                 </select>
                             </article>
                             <article class="col-12">
-                                <label for="experiencia">Breve experiência (opcional)</label>
-                                <textarea id="experiencia" rows="4"></textarea>
+                                <label for="experiencia" class="form-label small fw-semibold text-uppercase">Breve experiência (opcional)</label>
+                                <textarea id="experiencia" class="form-control" rows="4"></textarea>
                             </article>
                             <article class="col-12">
-                                <label for="curriculo">Anexar currículo (PDF ou DOCX)</label>
-                                <input type="file" id="curriculo" accept=".pdf,.docx">
+                                <label for="curriculo" class="form-label small fw-semibold text-uppercase">Anexar currículo (PDF ou DOCX)</label>
+                                <input type="file" id="curriculo" class="form-control" accept=".pdf,.docx">
                             </article>
                             <article class="col-12 text-center mt-4">
-                                <button type="submit" class="btn btn-terracota">ENVIAR MINHA CANDIDATURA →</button>
+                                <button type="submit" class="btn btn-danger btn-lg">ENVIAR MINHA CANDIDATURA →</button>
                             </article>
                         </section>
                     </form>
@@ -326,10 +333,9 @@
 
     </main>
 
-    <!-- ===================== RODAPÉ ===================== -->
-    <footer class="bg-marrom text-center py-4">
+    <footer class="bg-dark text-white text-center py-4">
         <p class="mb-1">©2026 - SENAI Luiz Varga - Limeira, São Paulo/SP - Brasil</p>
-        <p class="mb-0"><small>Todos os direitos reservados • Plataforma Pindorama</small></p>
+        <p class="mb-0 small text-white-50">Todos os direitos reservados • Plataforma Pindorama</p>
     </footer>
 
 </body>

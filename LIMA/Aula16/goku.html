@@ -6,82 +6,140 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     <title>Goku</title>
 </head>
-<body class="bg-warning-subtle">
+<body>
 
-    <!-- Navbar simples: marca + três links -->
-    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
         <section class="container">
-            <a href="#" class="navbar-brand fw-bold">Goku</a>
+            <a href="#" class="navbar-brand">GOKU</a>
         </section>
-        <section class="navbar-nav flex-row gap-3 pe-3">
-            <a class="nav-link active" aria-current="page" href="#">Treinos</a>
-            <a class="nav-link" href="#">Transformações</a>
-            <a class="nav-link" href="#">Amigos</a>
+        <section class="navbar-nav">
+            <a class="nav-link active" aria-current="page" href="#">Início</a>
+            <a class="nav-link" href="">Personagens</a>
+            <a class="nav-link" href="">Transformações</a>
         </section>
     </nav>
 
-    <!-- Navbar responsiva: toggler + Collapse -->
-    <nav class="navbar navbar-expand-lg bg-warning">
+    <nav class="navbar navbar-expand-lg bg-dark" data-bs-theme="dark">
         <section class="container">
-            <a class="navbar-brand fw-bold" href="#">Kame House</a>
+            <a class="navbar-brand" href="#">Kame House</a>
 
             <button class="navbar-toggler"
             type="button"
             data-bs-toggle="collapse"
-            data-bs-target="#menuGoku"
-            aria-controls="menuGoku"
+            data-bs-target="#menuPrincipal"
+            aria-controls="menuPrincipal"
             aria-expanded="false"
             aria-label="Abrir navegação">
-                <span class="navbar-toggler-icon"></span>
+                Menu
             </button>
 
-            <section class="collapse navbar-collapse" id="menuGoku">
+            <section class="collapse navbar-collapse" id="menuPrincipal">
                 <section class="navbar-nav ms-auto">
-                    <a class="nav-link" href="#">Kamehameha</a>
-                    <a class="nav-link" href="#">Genki Dama</a>
-                    <a class="nav-link" href="#">Esferas do Dragão</a>
-                    <a class="nav-link" href="#">Lutas</a>
+                    <a class="nav-link" href="">Kamehameha</a>
+                    <a class="nav-link" href="">Genki Dama</a>
+                    <a class="nav-link" href="">Esferas do Dragão</a>
                 </section>
             </section>
         </section>
     </nav>
 
-    <!-- Card com título, texto e botão -->
-    <article class="card m-4 border-warning border-3 shadow" style="width: 18rem;">
-        <img src="https://static.wikia.nocookie.net/dragonball/images/e/e7/Goku_DBZ_Ep_31_008.png/revision/latest?cb=20170828193815" class="card-img-top" alt="Goku soltando o Kamehameha">
-        <section class="card-body">
-            <h5 class="card-title text-primary">Kamehameha</h5>
-            <p class="card-text">O golpe mais famoso do Goku: ele junta o ki nas mãos e dispara uma onda de energia.</p>
-            <a href="#" class="btn btn-warning">Disparar</a>
-        </section>
-    </article>
+    <h1 class="bg-success m-4 p-4 text-white">Transformações</h1>
+    <section class="card m-4" style="width: 30rem">
+        <section id="Carousel-Formas" class="carousel slide" data-bs-ride="carousel">
+            <article class="carousel-inner">
 
-    <!-- Grade de seis cards com row-cols-* e h-100 -->
-    <section class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 m-2">
+                <aside class="carousel-item active" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/b/ba/Goku_anime_profile.png/revision/latest?cb=20250723190513" class="d-block w-100" alt="Goku forma base">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Forma Base</h2>
+                        <p class="card-text">O Goku normal, de cabelo preto. É assim que ele vive no dia a dia e começa toda luta.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_VCbzMzr25r8x7HfKDmv5n-02TDNwrDhWSZaIBmPUOw&s=10" class="d-block w-100" alt="Goku Kaioken">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Kaioken</h2>
+                        <p class="card-text">Técnica ensinada pelo Senhor Kaioh. O corpo fica vermelho e o poder multiplica, mas machuca muito.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/c/c1/Super_Saiyan_Goku.png/revision/latest?cb=20261103234824" class="d-block w-100" alt="Goku Super Saiyajin">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin</h2>
+                        <p class="card-text">Despertou de raiva quando o Freeza matou o Kuririn em Namek. Cabelo loiro e olhos verdes.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/7/7b/Battle_of_Gods_-_Goku_turns_Super_Saiyan_2.png/revision/latest?cb=20151204013145" class="d-block w-100" alt="Goku Super Saiyajin 2">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin 2</h2>
+                        <p class="card-text">Mais forte que o Super Saiyajin, com raios elétricos em volta do corpo.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/1/1a/SSJ3_Goku.png/revision/latest?cb=20251227012927" class="d-block w-100" alt="Goku Super Saiyajin 3">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin 3</h2>
+                        <p class="card-text">Cabelo gigante e sem sobrancelhas. Usado contra o Majin Boo, gasta energia muito rápido.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/5/54/Super_Saiyan_4_Goku_%28Daima%29_stacked.png/revision/latest?cb=20250419015937" class="d-block w-100" alt="Goku Super Saiyajin 4">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin 4</h2>
+                        <p class="card-text">Pelos vermelhos no corpo e cabelo preto. Junta o poder do macaco gigante com o Super Saiyajin.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/6/68/SSG_profile1.png/revision/latest?cb=20240712193623" class="d-block w-100" alt="Goku Super Saiyajin Deus">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin Deus</h2>
+                        <p class="card-text">Cabelo vermelho, conseguido com a ajuda de 5 Saiyajins para lutar contra o Bills.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/7/7b/SSGSS_Goku_DBZ-_Resurrection_F.png/revision/latest?cb=20160312024740" class="d-block w-100" alt="Goku Super Saiyajin Blue">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Super Saiyajin Blue</h2>
+                        <p class="card-text">O poder de um deus somado ao Super Saiyajin. Cabelo azul.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://static.wikia.nocookie.net/dragonball/images/2/23/Migatte_no_Gokui_Kizashi.png/revision/latest?cb=20181017065922" class="d-block w-100" alt="Goku Instinto Superior Presságio">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Instinto Superior Presságio</h2>
+                        <p class="card-text">O corpo desvia sozinho, sem pensar. Apareceu no Torneio do Poder.</p>
+                    </article>
+                </aside>
+
+                <aside class="carousel-item" data-bs-interval="3000">
+                    <img src="https://i.ytimg.com/vi/Vr-jgeRGGRY/maxresdefault.jpg" class="d-block w-100" alt="Goku Instinto Superior Completo">
+                    <article class="card-body">
+                        <h2 class="card-title h5">Instinto Superior Completo</h2>
+                        <p class="card-text">Cabelo prateado. A forma mais forte do Goku, usada contra o Jiren.</p>
+                    </article>
+                </aside>
+
+            </article>
+        </section>
+    </section>
+
+    <h1 class="bg-success m-4 p-4 text-white">Poderes</h1>
+    <section class="row row-cols-1 row-cols-md-2 row-cols-lg-2 g-4 m-4">
         <article class="col">
-            <section class="card h-100 border-primary shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/c/c1/Super_Saiyan_Goku.png/revision/latest?cb=20261103234824" class="card-img-top" alt="Goku Super Saiyajin">
+            <section class="card h-100">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_VCbzMzr25r8x7HfKDmv5n-02TDNwrDhWSZaIBmPUOw&s=10" class="card-img-top" alt="Goku Super Saiyajin">
                 <section class="card-body">
-                    <h5 class="card-title text-primary">Super Saiyajin</h5>
-                    <p class="card-text">A primeira transformação lendária, despertada na luta contra o Freeza.</p>
-                </section>
-            </section>
-        </article>
-        <article class="col">
-            <section class="card h-100 border-primary shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/7/7b/SSGSS_Goku_DBZ-_Resurrection_F.png/revision/latest?cb=20160312024740" class="card-img-top" alt="Goku Super Saiyajin Blue">
-                <section class="card-body">
-                    <h5 class="card-title text-primary">Super Saiyajin Blue</h5>
-                    <p class="card-text">O poder de um deus somado ao Super Saiyajin.</p>
-                </section>
-            </section>
-        </article>
-        <article class="col">
-            <section class="card h-100 border-primary shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/5/53/Goku_DBZ_Ep_93_007.png/revision/latest?cb=20171021004959" class="card-img-top" alt="Goku preparando a Genki Dama">
-                <section class="card-body">
-                    <h5 class="card-title text-primary">Genki Dama</h5>
-                    <p class="card-text">Energia emprestada de todos os seres vivos.</p>
+                    <h2 class="card-title h5">Kaioken</h2>
+                    <p class="card-text">Técnica ensinada pelo Senhor Kaioh. O corpo fica vermelho e o poder multiplica, mas machuca muito.</p>
                 </section>
             </section>
         </article>
@@ -95,68 +153,78 @@
             </section>
         </article>
         <article class="col">
-            <section class="card h-100 border-primary shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/0/0c/Hyperbolic_Time_Chamber_DBS_Ep_32_001.png/revision/latest?cb=20171106012206" class="card-img-top" alt="Sala do Tempo">
+            <section class="card h-100">
+                <img src="https://s2-oglobo.glbimg.com/cwJcfhf5t_WxZqds1lsvHjGDSsI=/0x0:1733x976/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_da025474c0c44edd99332dddb09cabe8/internal_photos/bs/2024/9/a/itWAAORj6hdjry4MgicQ/gh30zdswgaacen3.jfif" class="card-img-top" alt="Kamehameha">
                 <section class="card-body">
-                    <h5 class="card-title text-primary">Sala do Tempo</h5>
-                    <p class="card-text">Um dia lá dentro vale um ano de treino.</p>
+                    <h2 class="card-title h5">Kamehameha</h2>
+                    <p class="card-text">O poder clássico é de maior importância na história.</p>
                 </section>
             </section>
         </article>
         <article class="col">
-            <section class="card h-100 border-primary shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/2/26/Shenron_DBZ_Episode_240.png/revision/latest?cb=20210429121425" class="card-img-top" alt="Shenlong">
+            <section class="card h-100">
+                <img src="https://static.wikia.nocookie.net/dragonball/images/5/53/Goku_DBZ_Ep_93_007.png/revision/latest?cb=20171021004959" class="card-img-top" alt="Goku preparando a Genki Dama">
                 <section class="card-body">
-                    <h5 class="card-title text-primary">Shenlong</h5>
-                    <p class="card-text">Junte as 7 Esferas do Dragão e faça um pedido.</p>
+                    <h2 class="card-title h5">Genki Dama</h2>
+                    <p class="card-text">Energia emprestada de todos os seres vivos.</p>
                 </section>
             </section>
         </article>
     </section>
 
-    <!-- Três personagens com badges de estado -->
-    <section class="row row-cols-1 row-cols-md-3 g-4 m-2">
-        <article class="col">
-            <section class="card h-100 shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/b/ba/Goku_anime_profile.png/revision/latest?cb=20250723190513" class="card-img-top" alt="Goku">
-                <section class="card-body">
-                    <h5 class="card-title">Goku</h5>
-                    <p>Treinando sem parar <span class="badge text-bg-success">Operando</span></p>
-                </section>
+    <h1 class="bg-success m-4 p-4 text-white">Badges</h1>
+    <section class="card-group m-4">
+        <article class="card">
+            <img src="https://static.wikia.nocookie.net/dragonball/images/b/ba/Goku_anime_profile.png/revision/latest?cb=20250723190513" class="card-img-top" alt="Imagem Goku">
+            <section class="card-body">
+                <h2 class="card-title h5">Goku</h2>
+                <p class="card-text">
+                    Treinando sem parar <span class="badge text-bg-success">Apto ao combate</span>
+                </p>
             </section>
+            <aside class="card-footer">
+                <small class="text-body-secondary">Atualizado agora</small>
+            </aside>
         </article>
-        <article class="col">
-            <section class="card h-100 shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/9/94/Vegeta_anime_profile.png/revision/latest?cb=20250723190507" class="card-img-top" alt="Vegeta">
-                <section class="card-body">
-                    <h5 class="card-title">Vegeta</h5>
-                    <p>Na câmara de recuperação <span class="badge text-bg-warning">Manutenção</span></p>
-                </section>
+        <article class="card">
+            <img src="https://static.wikia.nocookie.net/dragonball/images/9/94/Vegeta_anime_profile.png/revision/latest?cb=20250723190507" class="card-img-top" alt="Imagem Vegeta">
+            <section class="card-body">
+                <h2 class="card-title h5">Vegeta</h2>
+                <p class="card-text">
+                    Na câmara de recuperação <span class="badge text-bg-warning">Treinando</span>
+                </p>
             </section>
+            <aside class="card-footer">
+                <small class="text-body-secondary">Atualizado agora</small>
+            </aside>
         </article>
-        <article class="col">
-            <section class="card h-100 shadow">
-                <img src="https://static.wikia.nocookie.net/dragonball/images/5/54/Krillin_DB_Episode_134.png/revision/latest?cb=20241210001054" class="card-img-top" alt="Kuririn">
-                <section class="card-body">
-                    <h5 class="card-title">Kuririn</h5>
-                    <p>Derrotado mais uma vez <span class="badge text-bg-danger">Parada</span></p>
-                </section>
+        <article class="card">
+            <img src="https://static.wikia.nocookie.net/dragonball/images/5/54/Krillin_DB_Episode_134.png/revision/latest?cb=20241210001054" class="card-img-top" alt="Imagem Kuririn">
+            <section class="card-body">
+                <h2 class="card-title h5">Kuririn</h2>
+                <p class="card-text">
+                    Derrotado mais uma vez <span class="badge text-bg-danger">Morto</span>
+                </p>
             </section>
+            <aside class="card-footer">
+                <small class="text-body-secondary">Atualizado agora</small>
+            </aside>
         </article>
     </section>
 
-    <!-- Alertas success, warning e danger -->
+    <h1 class="bg-success m-4 p-4 text-white">Alertas</h1>
     <section class="alert alert-success m-4" role="alert">
-        Treino concluído: Goku dominou o Super Saiyajin Blue.
-    </section>
-    <section class="alert alert-warning m-4" role="alert">
-        Atenção: o ki do Goku passou de 8000 e o scouter pode explodir.
-    </section>
-    <section class="alert alert-danger m-4" role="alert">
-        Perigo: Freeza está destruindo o planeta Namek. Evacuar imediatamente!
+        Goku - Dominou o Super Saiyajin Blue
     </section>
 
-    <!-- Para testar SEM JavaScript, comente a linha abaixo: o menu da navbar responsiva para de abrir em tela pequena. -->
+    <section class="alert alert-warning m-4" role="alert">
+        Vegeta - O ki passou de 8000, o scouter vai explodir
+    </section>
+
+    <section class="alert alert-danger m-4" role="alert">
+        Kuririn - Freeza destruiu o planeta Namek
+    </section>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
 </html>

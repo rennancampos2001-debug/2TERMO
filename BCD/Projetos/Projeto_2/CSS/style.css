@@ -1,0 +1,131 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --creme: #f5ebdd;
+    --marrom: #2b1d14;
+    --laranja: #f2a93b;
+        --verde: #5b6b2e;
+
+    --fonte: "Arial", sans-serif;
+}
+
+body {
+    background-color: var(--creme);
+    font-family: var(--fonte);
+}
+
+header {
+    background-color: var(--marrom);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    gap: 30px;
+}
+a {
+    color: var(--creme);
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+    margin-left: auto;
+}
+
+.logo {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 10px;
+    align-items: center;
+}
+
+.logo img {
+    width: 50px;
+    grid-row: span 2;
+}
+
+.logo-nome {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-sub {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.botao {
+    background-color: var(--laranja);
+    color: var(--marrom);
+    padding: 10px 30px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.botao:hover {
+    background-color: var(--creme);
+}
+
+.hero {
+    background-image: linear-gradient(to right, rgba(43,29,20,.95) 45%, transparent), url("../img/01_banner_inicio_prato.png");
+    background-size: cover;
+    background-position: center 70%;
+    padding: 192px 25px;
+    color: var(--creme);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+.hero h1 {
+    font-size: 70px;
+    line-height: 1.1;
+}
+
+.hero-destaque {
+    color: var(--laranja);
+    display: block;
+}
+
+.hero-sub {
+    font-size: 25px;
+}
+
+.vantagens {
+    background-color: var(--verde);
+    color: var(--creme);
+    padding: 25px;
+}
+
+.vantagens ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.vantagens li {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 12px;
+    align-items: center;
+}
+
+.vantagens i {
+    grid-row: span 2;
+    font-size: 28px;
+}
+
+.vantagens span {
+    font-size: 13px;
+}
+
+.sobre {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 64px 25px;
+}
